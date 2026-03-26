@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORTEXUS Review</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  background: #111827;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+#review {
+  margin: 20px 0;
+  padding: 15px;
+  background: #1f2937;
+  border-radius: 10px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+}
+.generate {background:#2563eb;color:white;}
+.copy {background:#10b981;color:white;}
+.open {background:#f59e0b;color:black;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>CORTEXUS ⭐⭐⭐⭐⭐</h2>
+
+<div id="review">Tap below</div>
+
+<button class="generate" onclick="generate()">Generate Review</button>
+<button class="copy" onclick="copy()">Copy</button>
+<button class="open" onclick="openG()">Open Google</button>
+
+</div>
+
+<script>
+
+function v(){ if(navigator.vibrate) navigator.vibrate(80); }
+
+const base = [
+"CORTEXUS provided excellent physiotherapy and fast pain relief.",
+"Highly recommended CORTEXUS for neuro rehabilitation and recovery.",
+"Best physiotherapy clinic with professional treatment at CORTEXUS.",
+"CORTEXUS helped me recover quickly from my pain.",
+"Great experience with advanced treatment at CORTEXUS."
+];
+
+const extra = [
+"Staff is very supportive.",
+"Very clean and modern clinic.",
+"Doctor is highly skilled.",
+"Treatment was very effective.",
+"Overall great experience."
+];
+
+function generate(){
+  v();
+  let r = base[Math.floor(Math.random()*base.length)] + " " +
+          extra[Math.floor(Math.random()*extra.length)];
+  document.getElementById("review").innerText = r;
+}
+
+function copy(){
+  v();
+  navigator.clipboard.writeText(document.getElementById("review").innerText);
+  alert("Copied!");
+}
+
+function openG(){
+  v();
+  window.open("https://maps.app.goo.gl/xtfqFHcmeHyK5LvJ6","_blank");
+}
+
+</script>
+
+</body>
+</html>
